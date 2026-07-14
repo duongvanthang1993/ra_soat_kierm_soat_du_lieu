@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>ra soat duwx lieeuj</title>
+</head>
+<body>
+<h2>ra soat duwx lieeuj</h2>
+<script>
+
+    const transactions = [150, -50, 200, -10, 500, 15000, -200, 300];
+
+    function analyzeTransactions(data) {
+
+        // NHIỆM VỤ 1: Tính tổng tiền nhận vào (chỉ tính số dương).
+        // CODE CŨ (Đang tính tay thủ công, nếu mảng có 1000 phần tử sẽ bất khả thi)
+
+        let totalIncome = 0;
+        let i = 0;
+        for (i = 0; i < transactions.length; i++) {
+            if (transactions[i] > 0)
+                totalIncome += transactions[i];
+        }
+        ;
+
+        // -> YÊU CẦU: Dùng vòng lặp FOR để tính toán lại totalIncome.
+
+        // NHIỆM VỤ 2: Tìm giao dịch đáng ngờ đầu tiên (Giá trị > 10000) và DỪNG LẠI ngay lập tức.
+        // CODE CŨ (Đang duyệt hết mảng gây lãng phí tài nguyên)
+        let hasFraud = false;
+        while (i < transactions.length) {
+            if (transactions[i] > 10000) {
+                hasFraud = true;
+                console.log("giao dich dang ngo");
+                break;
+
+            }
+            i++;
+        }
+
+        // -> YÊU CẦU: Dùng vòng lặp WHILE để duyệt, tìm thấy số > 10000 thì đổi hasFraud = true và ngắt vòng lặp.
+
+        // NHIỆM VỤ 3: Gửi báo cáo lên Server. Nếu lỗi, thử lại tối đa 3 lần.
+        let attempts = 0;
+        let isSuccess = false;
+        do {
+            attempts++;
+            isSuccess = (Math.random() > 0.8);
+            console.log(`lan thu ${attempts}:${isSuccess ? "thanh cong" : "that bai"}`)
+        } while (!isSuccess && attempts < 3);
+    }
+
+    analyzeTransactions(transactions); // Mảng dữ liệu gốc
+    analyzeTransactions([-10, -50, -100]); // Mảng số âm
+    analyzeTransactions([]); // Mảng rỗng
+
+</script>
+
+</body>
+</html>
